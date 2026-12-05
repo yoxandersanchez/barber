@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbería El Estilo | Cortes y barba en Licey al Medio</title>
+<meta name="description" content="Barbería El Estilo en Licey al Medio: cortes clásicos y fade, arreglo de barba y combos. Reserva tu cita en línea y evita esperar tu turno.">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f4f4f4; color: #1f1f1f; }
+  header { position: sticky; top: 0; z-index: 10; background: #111; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px 32px; border-bottom: 4px solid #d4a017; }
+  header h1 { margin: 0; font-size: 1.4rem; letter-spacing: 1px; }
+  header h1 a { color: inherit; text-decoration: none; }
+  header h1 span { color: #d4a017; }
+  nav a { color: #fff; text-decoration: none; margin-left: 22px; font-weight: 600; }
+  nav a:hover { color: #d4a017; }
+  section, .portada { scroll-margin-top: 76px; }
+  .portada { background: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.65)), repeating-linear-gradient(45deg, #b22222 0 20px, #fff 20px 40px, #1e3a8a 40px 60px, #fff 60px 80px); color: #fff; text-align: center; padding: 70px 20px; }
+  .portada h2 { font-size: 2.3rem; margin: 0 0 10px; }
+  .boton { display: inline-block; background: #d4a017; color: #111; padding: 12px 28px; border-radius: 6px; text-decoration: none; font-weight: 800; border: 0; font-size: 1rem; cursor: pointer; }
+  section { padding: 40px 32px; max-width: 1100px; margin: 0 auto; }
+  section > h2 { border-left: 6px solid #d4a017; padding-left: 10px; }
+  .filtros button { background: #fff; border: 2px solid #111; padding: 8px 18px; border-radius: 6px; margin: 0 6px 10px 0; font-weight: 700; cursor: pointer; }
+  .filtros button.activo { background: #111; color: #d4a017; }
+  .servicios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .servicio { background: #fff; border-radius: 10px; padding: 18px; border-top: 5px solid #d4a017; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .servicio .icono { font-size: 2.4rem; }
+  .servicio h3 { margin: 8px 0 4px; }
+  .servicio .duracion { color: #666; font-size: .9rem; }
+  .precio { font-size: 1.2rem; font-weight: 800; color: #b8860b; margin-top: 6px; }
+  .vacio { grid-column: 1 / -1; text-align: center; color: #666; padding: 20px; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  form label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: .9rem; }
+  form input, form select, form textarea { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; font-family: inherit; }
+  .completo { grid-column: 1 / -1; }
+  #mensaje { grid-column: 1 / -1; padding: 12px; border-radius: 6px; display: none; }
+  #mensaje.error { display: block; background: #fdecea; color: #a12b2b; }
+  #mensaje.ok { display: block; background: #e7f6ec; color: #1d6b3a; }
+  .contacto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .contacto div { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .contacto a { color: #b8860b; font-weight: 700; }
+  .whatsapp-flotante {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 20;
+    background: #25d366;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  }
+  .whatsapp-flotante:hover { background: #1ebe5d; }
+  footer { background: #111; color: #ccc; text-align: center; padding: 18px; font-size: .9rem; }
+  @media (max-width: 700px) {
+    header { flex-direction: column; gap: 8px; }
+    nav a { margin: 0 8px; }
+    .servicios, form, .contacto { grid-template-columns: 1fr; }
+    footer { padding-bottom: 76px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><a href="#inicio">💈 Barbería <span>El Estilo</span></a></h1>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#citas">Citas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<div class="portada" id="inicio">
+  <h2>Tu estilo, a tiempo</h2>
+  <p>Cortes, barba y combos con los mejores barberos de Licey al Medio. Reserva y no esperes turno.</p>
+  <a class="boton" href="#citas">Reservar cita</a>
+</div>
+
+<section id="servicios">
+  <h2>Servicios y precios</h2>
+  <div class="filtros">
+    <button class="activo" data-categoria="todos">Todos</button>
+    <button data-categoria="cortes">Cortes</button>
+    <button data-categoria="barba">Barba</button>
+    <button data-categoria="combos">Combos</button>
+  </div>
+  <div class="servicios" id="listaServicios"></div>
+</section>
+
+<section id="citas">
+  <h2>Reserva tu cita</h2>
+  <form id="formCita" novalidate>
+    <label>Nombre <input type="text" id="nombre" placeholder="Ej.: Pedro Martínez"></label>
+    <label>Teléfono <input type="tel" id="telefono" placeholder="809-000-0000"></label>
+    <label>Servicio <select id="servicio"></select></label>
+    <label>Barbero
+      <select id="barbero">
+        <option>Cualquiera disponible</option>
+        <option>Luis</option>
+        <option>Carlos</option>
+        <option>Miguel</option>
+      </select>
+    </label>
+    <label>Fecha <input type="date" id="fecha"></label>
+    <label>Hora <input type="time" id="hora"></label>
+    <label class="completo">Comentarios <textarea id="comentarios" rows="3" placeholder="Ej.: quiero el fade bajito"></textarea></label>
+    <div id="mensaje" role="status"></div>
+    <div class="completo"><button type="submit" class="boton">Reservar</button></div>
+  </form>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <div class="contacto">
+    <div><h3>📍 Dirección</h3><p>Av. Duarte #45, Licey al Medio, Santiago.</p></div>
+    <div><h3>🕘 Horario</h3><p>Lunes a sábado<br>9:00 a. m. – 7:00 p. m.<br>Domingo cerrado</p></div>
+    <div><h3>📱 WhatsApp</h3><p><a href="https://wa.me/18090000000" target="_blank" rel="noopener">809-000-0000</a></p></div>
+  </div>
+</section>
+
+<a class="whatsapp-flotante" href="https://wa.me/18090000000" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">💬 WhatsApp</a>
+
+<footer>© 2026 Barbería El Estilo · Versión corregida · Sitio de práctica con fines educativos</footer>
+
+<script>
+  const servicios = [
+    { nombre: "Corte clásico", categoria: "cortes", precio: 300, duracion: "30 min", icono: "✂️" },
+    { nombre: "Corte fade", categoria: "cortes", precio: 400, duracion: "40 min", icono: "💇‍♂️" },
+    { nombre: "Corte de niño", categoria: "cortes", precio: 250, duracion: "25 min", icono: "👦" },
+    { nombre: "Diseño de cejas", categoria: "cortes", precio: 150, duracion: "15 min", icono: "✨" },
+    { nombre: "Arreglo de barba", categoria: "barba", precio: 200, duracion: "20 min", icono: "🧔" },
+    { nombre: "Barba con toalla caliente", categoria: "barba", precio: 300, duracion: "30 min", icono: "♨️" },
+    { nombre: "Corte + barba", categoria: "combos", precio: 550, duracion: "50 min", icono: "💈" },
+    { nombre: "Combo completo (corte, barba y lavado)", categoria: "combos", precio: 1200, duracion: "75 min", icono: "⭐" }
+  ];
+
+  const lista = document.getElementById("listaServicios");
+  const selectServicio = document.getElementById("servicio");
+
+  function mostrarServicios(categoria) {
+    lista.innerHTML = "";
+    const filtrados = servicios.filter(s => categoria === "todos" || s.categoria === categoria);
+    if (filtrados.length === 0) {
+      lista.innerHTML = '<p class="vacio">No hay servicios en esta categoría.</p>';
+      return;
+    }
+    filtrados.forEach(s => {
+      const tarjeta = document.createElement("div");
+      tarjeta.className = "servicio";
+      tarjeta.innerHTML = `<div class="icono">${s.icono}</div><h3>${s.nombre}</h3>
+        <div class="duracion">⏱ ${s.duracion}</div>
+        <div class="precio">RD$ ${s.precio.toLocaleString("en-US")}</div>`;
+      lista.appendChild(tarjeta);
+    });
+  }
+
+  servicios.forEach(s => {
+    const opcion = document.createElement("option");
+    opcion.value = s.nombre;
+    opcion.textContent = `${s.nombre} – RD$ ${s.precio.toLocaleString("en-US")} (${s.duracion})`;
+    selectServicio.appendChild(opcion);
+  });
+
+  document.querySelectorAll(".filtros button").forEach(boton => {
+    boton.addEventListener("click", () => {
+      document.querySelectorAll(".filtros button").forEach(b => b.classList.remove("activo"));
+      boton.classList.add("activo");
+      mostrarServicios(boton.dataset.categoria);
+    });
+  });
+
+  document.getElementById("formCita").addEventListener("submit", e => {
+    e.preventDefault();
+    const mensaje = document.getElementById("mensaje");
+    const nombre = document.getElementById("nombre").value.trim();
+    const telefono = document.getElementById("telefono").value.trim();
+    const servicioSeleccionado = document.getElementById("servicio").value;
+    const fecha = document.getElementById("fecha").value;
+    const hora = document.getElementById("hora").value;
+
+    const hoyObj = new Date();
+    const hoy = `${hoyObj.getFullYear()}-${String(hoyObj.getMonth() + 1).padStart(2, "0")}-${String(hoyObj.getDate()).padStart(2, "0")}`;
+
+    const errores = [];
+    if (nombre.length < 3) errores.push("Escribe tu nombre.");
+    if (!/^8[024]9-?\d{3}-?\d{4}$/.test(telefono)) errores.push("El teléfono debe tener el formato 809-000-0000.");
+    if (!fecha) {
+      errores.push("Elige la fecha de la cita.");
+    } else if (fecha < hoy) {
+      errores.push("La fecha no puede ser anterior a hoy.");
+    }
+    if (!hora) errores.push("Elige la hora de la cita.");
+
+    if (errores.length) {
+      mensaje.className = "error";
+      mensaje.textContent = errores.join(" ");
+    } else {
+      mensaje.className = "ok";
+      mensaje.textContent = `Listo, ${nombre}. Tu cita de ${servicioSeleccionado} quedó para el ${fecha}.`;
+      e.target.reset();
+    }
+  });
+
+  mostrarServicios("todos");
+</script>
+</body>
+</html>
